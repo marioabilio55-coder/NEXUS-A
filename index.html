@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NEXUS A Business — gestão empresarial, produtos, clientes, vendas e stock.">
+  <meta name="theme-color" content="#070b16">
+  <title>NEXUS A Business</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="cosmos"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="NEXUS A Business - início">
+        <div class="brand-mark">N<span>A</span></div>
+        <div><strong>NEXUS <i>A</i></strong><small>BUSINESS</small></div>
+      </a>
+      <div class="side-caption">GESTÃO EMPRESARIAL</div>
+      <nav class="nav">
+        <button class="nav-link active" data-page="dashboard"><span>◈</span> Dashboard</button>
+        <button class="nav-link" data-page="clients"><span>♙</span> Clientes</button>
+        <button class="nav-link" data-page="products"><span>⬡</span> Produtos</button>
+        <button class="nav-link" data-page="sales"><span>↗</span> Vendas</button>
+        <button class="nav-link" data-page="stock"><span>▦</span> Stock</button>
+        <button class="nav-link" data-page="reports"><span>▥</span> Relatórios</button>
+        <button class="nav-link" data-page="settings"><span>⚙</span> Definições</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="quote">“Grandes conquistas começam com uma visão.”<b>— NEXUS A</b></div>
+        <div class="version">VERSÃO 1.0.0 <span><i></i> Aplicação local</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn mobile-menu" id="menuToggle" aria-label="Abrir menu">☰</button>
+        <div class="crumb"><span>NEXUS A</span><b>/</b><strong id="topTitle">Dashboard</strong></div>
+        <div class="top-actions">
+          <span class="today" id="today"></span>
+          <span class="admin-chip"><span class="avatar">A</span><span>Administrador<small>Espaço de trabalho</small></span></span>
+        </div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="hero">
+          <div class="eyebrow">TECNOLOGIA · GESTÃO · FUTURO</div>
+          <h1>O futuro da gestão<br><em>começa aqui.</em></h1>
+          <p>Bem-vindo ao NEXUS A Business. Gere a tua atividade, acompanha resultados e transforma informação em decisões.</p>
+          <button class="primary-btn" data-go="products">Explorar o sistema <span>→</span></button>
+        </div>
+        <div class="section-heading"><div><span class="eyebrow">VISÃO GERAL</span><h2>Resumo do negócio</h2></div><span class="live-pill"><i></i> Dados deste dispositivo</span></div>
+        <div class="stats-grid">
+          <article class="stat-card gold"><div class="stat-icon">⬡</div><div><small>Total de produtos</small><strong id="statProducts">0</strong><span>Registados no catálogo</span></div></article>
+          <article class="stat-card blue"><div class="stat-icon">♙</div><div><small>Total de clientes</small><strong id="statClients">0</strong><span>Na carteira de clientes</span></div></article>
+          <article class="stat-card violet"><div class="stat-icon">↗</div><div><small>Vendas registadas</small><strong id="statSales">0 Kz</strong><span id="statSalesCount">0 transações</span></div></article>
+          <article class="stat-card orange"><div class="stat-icon">▦</div><div><small>Stock baixo</small><strong id="statLowStock">0</strong><span>Produtos a verificar</span></div></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel chart-panel">
+            <div class="panel-head"><div><span class="eyebrow">DESEMPENHO</span><h3>Vendas recentes</h3></div><span class="period-tag">Histórico registado</span></div>
+            <div class="chart-wrap"><canvas id="salesChart" aria-label="Gráfico de vendas"></canvas><div class="chart-empty" id="chartEmpty">Regista uma venda para começar a visualizar os resultados.</div></div>
+          </article>
+          <article class="panel activity-panel">
+            <div class="panel-head"><div><span class="eyebrow">ACOMPANHAMENTO</span><h3>Atividade recente</h3></div></div>
+            <div id="recentActivity" class="activity-list"><div class="empty-state">Ainda não há atividade. Adiciona produtos, clientes ou vendas.</div></div>
+          </article>
+        </div>
+        <p class="notice"><b>Nota:</b> esta versão guarda os dados neste navegador. Exporta regularmente uma cópia em Definições. Não uses dados sensíveis ou de clientes reais até existir backend com autenticação e base de dados segura.</p>
+      </section>
+
+      <section class="page" id="page-clients">
+        <div class="page-intro"><div><span class="eyebrow">RELACIONAMENTO</span><h1>Clientes</h1><p>Organiza a tua carteira de clientes.</p></div><button class="primary-btn" id="addClient">＋ Novo cliente</button></div>
+        <div class="toolbar"><input id="clientSearch" placeholder="Pesquisar cliente..." aria-label="Pesquisar cliente"></div>
+        <div class="panel table-panel"><div class="table-scroll"><table><thead><tr><th>Nome</th><th>Contacto</th><th>Email</th><th>Data</th><th></th></tr></thead><tbody id="clientsTable"></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="page-products">
+        <div class="page-intro"><div><span class="eyebrow">CATÁLOGO</span><h1>Produtos</h1><p>Gere artigos, preços e quantidades disponíveis.</p></div><button class="primary-btn" id="addProduct">＋ Novo produto</button></div>
+        <div class="toolbar"><input id="productSearch" placeholder="Pesquisar produto..." aria-label="Pesquisar produto"></div>
+        <div class="panel table-panel"><div class="table-scroll"><table><thead><tr><th>Produto</th><th>Categoria</th><th>Preço</th><th>Quantidade</th><th>Estado</th><th></th></tr></thead><tbody id="productsTable"></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="page-sales">
+        <div class="page-intro"><div><span class="eyebrow">MOVIMENTO COMERCIAL</span><h1>Vendas</h1><p>Regista e acompanha as vendas da empresa.</p></div><button class="primary-btn" id="addSale">＋ Registar venda</button></div>
+        <div class="panel table-panel"><div class="table-scroll"><table><thead><tr><th>Data</th><th>Cliente</th><th>Produto</th><th>Quantidade</th><th>Total</th></tr></thead><tbody id="salesTable"></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="page-stock">
+        <div class="page-intro"><div><span class="eyebrow">INVENTÁRIO</span><h1>Gestão de stock</h1><p>Consulta quantidades e identifica produtos com stock reduzido.</p></div><button class="secondary-btn" id="stockToProducts">Gerir produtos</button></div>
+        <div class="panel table-panel"><div class="table-scroll"><table><thead><tr><th>Produto</th><th>Quantidade disponível</th><th>Nível mínimo</th><th>Estado</th></tr></thead><tbody id="stockTable"></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="page-reports">
+        <div class="page-intro"><div><span class="eyebrow">ANÁLISE</span><h1>Relatórios</h1><p>Uma visão resumida da atividade registada.</p></div><button class="secondary-btn" id="exportReport">Exportar CSV</button></div>
+        <div class="stats-grid report-stats">
+          <article class="stat-card gold"><div><small>Volume de vendas</small><strong id="reportRevenue">0 Kz</strong></div></article>
+          <article class="stat-card blue"><div><small>Vendas realizadas</small><strong id="reportCount">0</strong></div></article>
+          <article class="stat-card violet"><div><small>Valor médio por venda</small><strong id="reportAverage">0 Kz</strong></div></article>
+        </div>
+        <div class="panel report-note"><h3>Sobre os relatórios</h3><p>Os valores são calculados a partir das vendas que regista nesta aplicação. Para relatórios fiscais ou contabilísticos oficiais, será necessário validar os requisitos legais aplicáveis em Angola.</p></div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-intro"><div><span class="eyebrow">PERSONALIZAÇÃO</span><h1>Definições</h1><p>Configura o espaço de trabalho e protege uma cópia dos teus dados.</p></div></div>
+        <div class="settings-grid">
+          <article class="panel setting-card"><h3>Identidade</h3><label>Nome da empresa<input id="companyName" value="NEXUS A"></label><label>Nome do administrador<input id="adminName" value="Administrador"></label><button class="primary-btn" id="saveSettings">Guardar alterações</button></article>
+          <article class="panel setting-card"><h3>Cópia de segurança</h3><p>Exporta os dados guardados neste navegador para um ficheiro JSON.</p><button class="secondary-btn" id="backupData">Descarregar cópia de segurança</button><label class="file-label">Restaurar cópia JSON<input type="file" id="restoreFile" accept=".json,application/json"></label><p class="small-muted">A restauração substitui os dados atuais deste navegador.</p></article>
+          <article class="panel setting-card danger-card"><h3>Zona de perigo</h3><p>Apaga todos os registos locais desta aplicação. Esta ação não pode ser desfeita.</p><button class="danger-btn" id="clearData">Apagar todos os dados</button></article>
+        </div>
+      </section>
+
+      <footer><span>✦ NEXUS A</span><span>INOVAÇÃO SEM LIMITES</span><small>© <span id="year"></span> NEXUS A. Versão 1.0.0</small></footer>
+    </main>
+  </div>
+
+  <dialog id="recordDialog" class="modal"><form method="dialog" id="recordForm"><div class="modal-head"><div><span class="eyebrow">NEXUS A BUSINESS</span><h2 id="dialogTitle">Novo registo</h2></div><button class="icon-btn" value="cancel" aria-label="Fechar">×</button></div><div id="formFields" class="form-fields"></div><div class="modal-actions"><button class="secondary-btn" value="cancel">Cancelar</button><button class="primary-btn" id="submitRecord" value="default">Guardar registo</button></div></form></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
